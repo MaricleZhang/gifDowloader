@@ -1,0 +1,45 @@
+# 前后端依赖、构建产物与缓存
+node_modules/
+dist/
+.npm/
+.cache/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+.eslintcache
+
+# 本地环境和部署配置，保留可提交的配置示例
+.env
+.env.*
+!.env.example
+!.env.*.example
+/docker-compose.override.yml
+/docker-compose.override.yaml
+/nginx/certs/
+
+# 测试覆盖率、Playwright 报告与登录状态
+coverage/
+.nyc_output/
+playwright-report/
+blob-report/
+test-results/
+**/playwright/.auth/
+
+# 日志与临时文件，保留 backend/assets/example.mp4 等站内素材
+logs/
+*.log
+*.pid
+*.pid.lock
+tmp/
+temp/
+
+# 编辑器和操作系统
+.idea/
+**/.vscode/*
+!**/.vscode/extensions.json
+!**/.vscode/tasks.json
+*.swp
+*.swo
+.DS_Store
+._*
+Thumbs.db
