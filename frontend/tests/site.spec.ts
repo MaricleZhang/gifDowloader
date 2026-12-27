@@ -1,11 +1,13 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
+test.use({ locale: 'zh-CN' })
+
 test('prerendered home, example, both file formats', async ({page}, info) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
   const response = await page.goto('/')
-  expect(await response!.text()).toContain('如何下载 GIF')
+  expect(await response!.text()).toContain('How to download a GIF')
   await page.evaluate(() => document.fonts.ready)
   await expect(page.getByRole('heading', {level:1})).toContainText('X GIF 下载器')
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
@@ -51,11 +53,12 @@ test('validation, provider errors, language, theme and help', async ({page}) => 
   await page.getByRole('button',{name:'语言'}).click()
   await page.getByText('English').click()
   await page.getByRole('button',{name:'Switch theme'}).click()
-  await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
   await expect(page.getByRole('heading',{level:1})).toContainText('Downloader')
   await page.getByText('Which posts are supported?').click()
   await expect(page.getByText(/Use a public x.com/)).toBeVisible()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await expect(page.getByRole('heading',{level:1})).toContainText('下载器')
 })
 
 if (process.env.LIVE_POST_URL) {

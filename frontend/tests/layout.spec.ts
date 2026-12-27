@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test'
 
+test.use({ locale: 'zh-CN' })
+
 test('layout at narrow, tablet and desktop breakpoints', async ({page}, info) => {
   await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
   await page.evaluate(() => document.fonts.ready)
   for (const width of [320, 375, 430, 561, 768, 1024, 1280]) {
     await page.setViewportSize({width,height:825})

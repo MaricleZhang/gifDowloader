@@ -6,6 +6,12 @@
   color:var(--ink); background:var(--bg); font-synthesis:none;
   -webkit-font-smoothing:antialiased; scroll-behavior:smooth;
 }
+:root:lang(ja),.dropdown button:lang(ja) {font-family:'Outfit Variable','Hiragino Sans','Yu Gothic','Meiryo','Noto Sans CJK JP',sans-serif}
+:root:lang(ko),.dropdown button:lang(ko) {font-family:'Outfit Variable','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif}
+:root:lang(ko) {word-break:keep-all;overflow-wrap:anywhere}
+/* Outfit does not include the full Vietnamese character set. */
+:root:lang(vi),.dropdown button:lang(vi) {font-family:system-ui,sans-serif}
+:root:lang(vi) .brand {font-family:'Outfit Variable',sans-serif}
 :root[data-theme=dark] {
   color-scheme:dark; --bg:#191728; --ink:#faf9ff; --body:#c6c3dd; --light:#ada9c4;
   --line:#39334e; --accent:#ad91ff; --accent-ink:#c0adff; --soft:#30274e;
@@ -38,7 +44,9 @@ nav {gap:26px}
 .language {position:relative;display:flex}
 .lang {gap:8px;font-size:14px;min-height:40px}
 .dropdown,.links.visible {position:absolute;top:calc(100% + 10px);right:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #20144712;padding:6px;width:145px}
+.dropdown {width:158px;max-height:calc(100dvh - 86px);overflow-y:auto}
 .dropdown button {width:100%;padding:10px 12px;justify-content:space-between;border-radius:8px;font-size:14px}
+.dropdown button[aria-pressed=true] {color:var(--accent-ink);font-weight:600}
 .hamburger {display:none}
 .hero {position:relative;isolation:isolate;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 94%);border-bottom:1px solid var(--line)}
 .scenery,.dots,.clouds,.hills,.sprites {position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -102,20 +110,21 @@ input::placeholder {color:var(--light);opacity:.9}
 .error {margin-top:19px;display:flex;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere}
 .error svg {flex:none}
 :lang(zh) .intro {word-spacing:normal}
-:lang(en) h2 {text-align:center;text-wrap:balance}
+h2 {text-align:center;text-wrap:balance}
 .results {background:var(--bg);margin-top:24px;border:1px solid var(--line);border-radius:20px;position:relative;box-shadow:0 12px 24px #50307d0a;text-align:left}
 .close {position:absolute;top:10px;right:10px;z-index:1;background:var(--bg)}
 .animation {display:flex;align-items:center;gap:28px;padding:24px}
 .animation+.animation {border-top:1px solid var(--line)}
 video,.broken {display:block;width:43%;max-height:260px;background:#19192b;border-radius:12px}
 .broken {padding:24px;color:white;font-size:14px}
-.media-info {flex:1}
+.media-info {flex:1;min-width:0}
 .media-title {display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:20px}
 .media-title span,.media-info p,.media-info>.inline {color:var(--body);font-size:14px}
 .media-info p,.media-info>.inline {margin-top:12px}
 .media-info [role=alert] {color:var(--error)}
-.downloads {display:flex;gap:10px;margin-top:20px}
+.downloads {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .downloads button {padding:13px 18px;font-size:15px}
+:lang(fr) .downloads button {flex:auto}
 .secondary {background:var(--soft);color:var(--accent-ink)}
 .source {display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;color:var(--body)}
 .spin {animation:spin .9s infinite linear}
@@ -142,7 +151,12 @@ footer {border-top:1px solid var(--line);color:var(--body);font-size:14px}
 footer>div {gap:22px;padding:30px 0}
 footer strong {font-weight:700;font-size:16px;color:var(--ink)}
 footer a {flex:none;margin-left:auto}
-:lang(en) h1 {font-size:clamp(42px,4.6vw,65px)}
+:is(:lang(en),:lang(pt)) h1 {font-size:clamp(42px,4.6vw,65px)}
+:lang(fr) h1 {font-size:clamp(35px,4.4vw,63px)}
+:lang(vi) h1 {font-size:clamp(43px,5.2vw,74px)}
+:lang(ja) h1 {font-size:clamp(32px,4.35vw,64px)}
+:lang(ko) h1 {font-size:clamp(44px,5.2vw,74px)}
+:is(:lang(ja),:lang(ko),:lang(fr),:lang(pt),:lang(vi)) .intro {max-width:50vw;margin-inline:auto;text-wrap:balance}
 @media (max-width:1130px) {
   .cat {right:6%}
   .computer {left:6%}
@@ -219,7 +233,12 @@ footer a {flex:none;margin-left:auto}
 @media (max-width:560px) {
   .main-tool {padding:95px 0 66px}
   h1 {font-size:clamp(36px,9.9vw,46px)}
-  :lang(en) h1 {font-size:clamp(33px,9vw,42px)}
+  :is(:lang(en),:lang(pt)) h1 {font-size:clamp(33px,9vw,42px)}
+  :lang(fr) h1 {font-size:clamp(28px,8.6vw,40px)}
+  :lang(vi) h1 {font-size:clamp(36px,9.9vw,46px)}
+  :lang(ja) h1 {font-size:clamp(26px,8.3vw,40px)}
+  :lang(ko) h1 {font-size:clamp(36px,9.9vw,46px)}
+  :is(:lang(ja),:lang(ko),:lang(fr),:lang(pt),:lang(vi)) .intro {max-width:min(100%,340px)}
   .intro {white-space:pre-line;max-width:310px;text-wrap:balance;margin-top:14px;font-size:15px;line-height:1.7}
   .cat {width:73px;top:31px;right:6%}
   .computer {width:62px;top:32px;left:8%}
@@ -243,7 +262,7 @@ footer a {flex:none;margin-left:auto}
   .downloads button {font-size:14px;padding:12px 8px}
 }
 @media (max-width:380px) {
-  :lang(en) h2 {font-size:21px;text-align:center;text-wrap:balance;gap:5px}
+  :is(:lang(en),:lang(fr),:lang(pt),:lang(vi)) h2 {font-size:21px;gap:5px}
   .lang span {display:none}
   .link-icon {display:none}
   .computer,.cat {width:54px}

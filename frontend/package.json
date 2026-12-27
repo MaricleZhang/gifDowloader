@@ -6,6 +6,7 @@
   "engines": { "node": ">=22.13.0" },
   "scripts": {
     "dev": "vite",
+    "share-card": "node scripts/share-card.mjs",
     "build": "tsc --noEmit && vite build && node --import tsx prerender.tsx",
     "preview": "vite preview",
     "test": "playwright test"

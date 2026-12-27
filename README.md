@@ -1,6 +1,8 @@
 # GifDrop · X GIF 下载器
 
-GifDrop 让访客免登录预览 X 公开帖子中的动图，选择下载原始 MP4 或由 FFmpeg 转出的循环 GIF。支持手机与桌面、中英文和深浅色主题。首版只识别帖子自身标为 GIF 的附件，普通视频、静态图片、受保护的帖子和已删除的内容无法下载。
+GifDrop 让访客免登录预览 X 公开帖子中的动图，选择下载原始 MP4 或由 FFmpeg 转出的循环 GIF。支持手机与桌面、深浅色主题。首版只识别帖子自身标为 GIF 的附件，普通视频、静态图片、受保护的帖子和已删除的内容无法下载。
+
+网页每次加载时读取浏览器语言 `navigator.language`，按语言代码匹配英语、简体中文、日语、韩语、法语、葡萄牙语或越南语。地区变体共用同一套译文，例如 `pt-BR` 和 `pt-PT` 都显示葡萄牙语。读取失败或语言不受支持时使用英语，预渲染页面也使用英语。手动切换仅对当前页面生效，刷新页面或更改浏览器语言后会重新匹配。
 
 ## 本地运行
 
@@ -46,6 +48,7 @@ npm --prefix frontend run preview -- --host 127.0.0.1 --port 5173 --strictPort
 - `backend/` 使用 Fastify 和 TypeScript。后端提取数字帖子编号，只把编号提交给 [FxEmbed v2](https://docs.fxembed.com/api/twitter/operations/2statusid/)。解析器位于 `src/provider.ts`，可以替换。并发查询相同帖子时共享一次请求。临时网络错误或超时仅重试一次，遇到限流不会立即重试。
 - `nginx/` 的反向代理配置用于容器部署，统一提供静态资源和 API。前后端可独立构建和部署。
 - `backend/assets/example.mp4` 是本地示例。需要重新生成时，在前端目录安装 Playwright Chromium 后运行 `node scripts/example.mjs`。
+- 分享到 X 和支持 Open Graph 的平台时，抓取程序可直接从 `frontend/index.html` 读取英文标题、简介和[分享封面](https://gifdownloader.online/gifdrop-card.png)。1200 × 630 的 PNG 位于 `frontend/public/gifdrop-card.png`。修改 `frontend/scripts/share-card.html` 后，使用已安装的 Playwright Chromium 运行 `npm --prefix frontend run share-card` 重新生成，再构建前端。日常构建只复制 PNG。更换域名时同步更新 HTML 中的完整网址和分享卡片测试。
 
 ## API
 

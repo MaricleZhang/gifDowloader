@@ -64,7 +64,7 @@ function Animation({ media, postId, index, lang, retry }: {
       <div className="downloads">{(['gif', 'mp4'] as const).map(type =>
         <button className={type === 'gif' ? 'primary' : 'secondary'} key={type} onClick={() => download(type)} disabled={!!format}>
           {format === type ? <><LoaderCircle size={17} className="spin"/>{type === 'gif' ? t.converting : t.downloading}</> :
-            <><Download size={17}/>{t.save} {type.toUpperCase()}</>}
+            <><Download size={17}/>{t.save(type.toUpperCase())}</>}
         </button>)}</div>
       {format && <button className="inline" onClick={() => active.current?.abort()}>{t.cancel}</button>}
       {error && <p role="alert">{message(error, lang)} {error === 'EXPIRED' && <button className="inline" onClick={retry}>{t.retry}</button>}</p>}
